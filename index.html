@@ -1,1346 +1,946 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MoranBox慕然工具箱 v4.0</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #f8faf9;
-            color: #1a1a1a;
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        .material-symbols-rounded {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            vertical-align: middle;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 32px;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 16px;
-            border: none;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-            font-family: inherit;
-            background: #e8eceb;
-            color: #1a1a1a;
-        }
-        .btn:active {
-            transform: scale(0.96);
-        }
-        .btn-primary {
-            background: #5ca05c;
-            color: #fff;
-            box-shadow: 0 2px 12px rgba(92, 160, 92, 0.3);
-        }
-        .btn-primary:hover {
-            background: #4d8f4d;
-            box-shadow: 0 4px 20px rgba(92, 160, 92, 0.35);
-        }
-        .btn-outline {
-            background: transparent;
-            color: #5ca05c;
-            border: 2px solid #5ca05c;
-        }
-        .btn-outline:hover {
-            background: #5ca05c;
-            color: #fff;
-        }
-        .btn-qq {
-            background: #5ca05c;
-            color: #fff;
-        }
-        .btn-qq:hover {
-            background: #4d8f4d;
-        }
-        .btn .material-symbols-rounded {
-            font-size: 22px;
-        }
-        .header {
-            padding: 20px 0 16px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
-            background: #fff;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .logo {
-            font-weight: 700;
-            font-size: 20px;
-            letter-spacing: -0.3px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #1a1a1a;
-        }
-        .logo img {
-            height: 32px;
-            width: auto;
-            display: block;
-        }
-        .logo span {
-            color: #5ca05c;
-        }
-        .header-studio {
-            font-size: 14px;
-            color: #6b7a76;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: color 0.2s;
-        }
-        .header-studio:hover {
-            color: #5ca05c;
-        }
-        .header-studio .material-symbols-rounded {
-            font-size: 18px;
-        }
-        .hero {
-            padding: 64px 0 48px;
-            text-align: center;
-            background: #fff;
-        }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #edf5ed;
-            color: #5ca05c;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 6px 16px;
-            border-radius: 40px;
-            margin-bottom: 16px;
-            letter-spacing: 0.3px;
-        }
-        .hero-badge .material-symbols-rounded {
-            font-size: 16px;
-        }
-        .hero h1 {
-            font-size: 42px;
-            font-weight: 700;
-            letter-spacing: -1px;
-            line-height: 1.15;
-            margin-bottom: 12px;
-        }
-        .hero h1 span {
-            color: #5ca05c;
-        }
-        .hero-sub {
-            font-size: 20px;
-            color: #4a5a55;
-            font-weight: 400;
-            margin-bottom: 20px;
-            max-width: 560px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .update-log {
-            background: #f0f7f0;
-            border: 1px solid rgba(92, 160, 92, 0.25);
-            border-radius: 16px;
-            padding: 18px 28px;
-            max-width: 680px;
-            margin: 0 auto 28px;
-            text-align: left;
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            transition: box-shadow 0.2s;
-        }
-        .update-log:hover {
-            box-shadow: 0 4px 16px rgba(92, 160, 92, 0.12);
-        }
-        .update-log .icon {
-            font-size: 26px;
-            color: #5ca05c;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-        .update-log .content {
-            flex: 1;
-        }
-        .update-log .header-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 12px 20px;
-            margin-bottom: 6px;
-        }
-        .update-log .version {
-            font-weight: 700;
-            font-size: 16px;
-            color: #1a1a1a;
-        }
-        .update-log .version span {
-            color: #5ca05c;
-        }
-        .update-log .date {
-            font-size: 13px;
-            color: #6b7a76;
-        }
-        .update-log .date .material-symbols-rounded {
-            font-size: 14px;
-            color: #8a9a95;
-            margin-right: 2px;
-        }
-        .update-log ul {
-            list-style: none;
-            padding: 0;
-            margin: 4px 0 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 18px;
-        }
-        .update-log ul li {
-            font-size: 14px;
-            color: #3a4a45;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .update-log ul li .material-symbols-rounded {
-            font-size: 14px;
-            color: #5ca05c;
-        }
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-        .hero-meta {
-            font-size: 14px;
-            color: #8a9a95;
-            margin-top: 20px;
-        }
-        .hero-meta span {
-            margin: 0 8px;
-        }
-        .section {
-            padding: 56px 0;
-        }
-        .section-alt {
-            background: #f8faf9;
-        }
-        .section-title {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .section-desc {
-            text-align: center;
-            color: #4a5a55;
-            font-size: 17px;
-            max-width: 600px;
-            margin: 0 auto 40px;
-        }
-        .section-title .material-symbols-rounded {
-            font-size: 30px;
-            color: #5ca05c;
-            vertical-align: middle;
-            margin-right: 6px;
-        }
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        .feature-card {
-            background: #fff;
-            border-radius: 20px;
-            padding: 28px 26px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(0, 0, 0, 0.04);
-            transition: box-shadow 0.25s, transform 0.2s;
-        }
-        .feature-card:hover {
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-            transform: translateY(-2px);
-        }
-        .feature-card .icon {
-            font-size: 32px;
-            color: #5ca05c;
-            margin-bottom: 12px;
-            display: block;
-        }
-        .feature-card h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .feature-card p {
-            font-size: 14px;
-            color: #4a5a55;
-            line-height: 1.7;
-        }
-        .feature-card .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 10px;
-        }
-        .feature-card .tags span {
-            background: #edf5ed;
-            color: #3a6a3a;
-            font-size: 12px;
-            font-weight: 500;
-            padding: 2px 12px;
-            border-radius: 20px;
-            letter-spacing: 0.2px;
-        }
-        .design-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 24px;
-            margin-top: 8px;
-        }
-        .design-item {
-            background: #fff;
-            border-radius: 16px;
-            padding: 24px 22px;
-            text-align: center;
-            border: 1px solid rgba(0, 0, 0, 0.04);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-        }
-        .design-item .icon {
-            font-size: 36px;
-            color: #5ca05c;
-            margin-bottom: 10px;
-            display: block;
-        }
-        .design-item h4 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        .design-item p {
-            font-size: 14px;
-            color: #4a5a55;
-        }
-        .vip-box {
-            max-width: 700px;
-            margin: 0 auto;
-            background: linear-gradient(145deg, #ffffff, #f5f8f6);
-            border-radius: 28px;
-            padding: 40px 44px;
-            border: 1px solid rgba(92, 160, 92, 0.2);
-            box-shadow: 0 4px 24px rgba(92, 160, 92, 0.08);
-            text-align: center;
-        }
-        .vip-box .icon-big {
-            font-size: 48px;
-            color: #5ca05c;
-            display: block;
-            margin-bottom: 8px;
-        }
-        .vip-box .price {
-            font-size: 32px;
-            font-weight: 700;
-            color: #5ca05c;
-        }
-        .vip-box .price small {
-            font-size: 18px;
-            font-weight: 400;
-            color: #4a5a55;
-        }
-        .vip-box .vip-desc {
-            font-size: 15px;
-            color: #4a5a55;
-            margin: 12px 0 18px;
-            line-height: 1.8;
-        }
-        .vip-box .vip-tags {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px 16px;
-            font-size: 14px;
-            color: #3a6a3a;
-            font-weight: 500;
-        }
-        .vip-box .vip-tags span {
-            background: rgba(92, 160, 92, 0.10);
-            padding: 4px 16px;
-            border-radius: 40px;
-        }
-        .vip-note {
-            font-size: 13px;
-            color: #8a9a95;
-            margin-top: 12px;
-        }
-        .footer {
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
-            padding: 32px 0 28px;
-            background: #fff;
-            margin-top: 8px;
-        }
-        .footer-inner {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 14px;
-            color: #6b7a76;
-        }
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px 32px;
-            align-items: center;
-        }
-        .footer-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover {
-            color: #5ca05c;
-        }
-        .footer-links .material-symbols-rounded {
-            font-size: 18px;
-        }
-        .footer-sign {
-            font-size: 13px;
-            color: #8a9a95;
-            margin-top: 12px;
-            width: 100%;
-            text-align: center;
-            border-top: 1px solid rgba(0, 0, 0, 0.03);
-            padding-top: 16px;
-        }
-        .footer-sign strong {
-            color: #5ca05c;
-            font-weight: 600;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慕然工具箱 MoranBox — 69 个实用工具，装进一个 App</title>
+<meta name="description" content="慕然工具箱 MoranBox：69 个实用工具，全局命令面板、自建工作流、加密跨设备快传、数据校验工具箱。Android 7.0+，无广告打扰。">
+<meta name="theme-color" content="#2f6b3f">
+<link rel="icon" href="https://ccwmoran.pages.dev/mbicon.png">
+<link rel="apple-touch-icon" href="https://ccwmoran.pages.dev/mbicon.png">
+<meta property="og:title" content="慕然工具箱 MoranBox — 69 个实用工具，装进一个 App">
+<meta property="og:description" content="全局命令面板、自建工作流、加密跨设备快传、数据校验工具箱。">
+<meta property="og:image" content="https://ccwmoran.pages.dev/mbicon.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   设计令牌 — 沿用 Claude 排版体系的编辑式结构，主色替换为墨绿
+   ============================================================ */
+:root{
+  /* 品牌与强调 */
+  --primary:#2f6b3f;
+  --primary-active:#245331;
+  --primary-disabled:#dfe8e1;
+  --ink:#12180f;
+  --body:#333b30;
+  --body-strong:#1e2619;
+  --muted:#5d6659;
+  --muted-soft:#8b9384;
+  --hairline:#dde5dc;
+  --hairline-soft:#e9efe7;
+  --canvas:#f7faf6;
+  --surface-soft:#eff5ee;
+  --surface-card:#e7f0e4;
+  --surface-cream-strong:#dce8d7;
+  --surface-dark:#141815;
+  --surface-dark-elevated:#20251f;
+  --surface-dark-soft:#1b1f1a;
+  --on-primary:#ffffff;
+  --on-dark:#f7faf6;
+  --on-dark-soft:#9aa396;
+  --accent-teal:#4f9e8c;
+  --accent-amber:#d99a4e;
+  --success:#4f9e5e;
+  --warning:#c08a1c;
+  --error:#b8493f;
 
-        .gallery-section {
-            background: #fff;
-            padding: 40px 0 48px;
-        }
-        .gallery-section .section-desc {
-            margin-bottom: 28px;
-        }
-        .gallery-wrapper {
-            position: relative;
-            max-width: 920px;
-            margin: 0 auto;
-            border-radius: 24px;
-            background: #f2f5f4;
-            padding: 18px 14px;
-            touch-action: pan-y;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .gallery-track {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            height: 380px;
-            position: relative;
-        }
-        .gallery-item {
-            flex-shrink: 0;
-            height: 100%;
-            overflow: hidden;
-            border-radius: 14px;
-            background: #e2e7e5;
-            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-                opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.4s ease;
-            will-change: transform, opacity;
-        }
-        .gallery-item.left,
-        .gallery-item.right {
-            width: 22%;
-            cursor: default;
-            opacity: 0.7;
-            transform: scale(0.88);
-        }
-        .gallery-item.center {
-            width: 56%;
-            cursor: pointer;
-            opacity: 1;
-            transform: scale(1);
-            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.10);
-            z-index: 2;
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            transition: opacity 0.35s ease;
-        }
-        .gallery-item.center img {
-            object-fit: contain;
-            background: #f0f3f2;
-        }
-        .gallery-item.left img,
-        .gallery-item.right img {
-            object-fit: cover;
-            object-position: center center;
-        }
-        .gallery-item.switching {
-            opacity: 0 !important;
-            transform: scale(0.92) !important;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                opacity 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .gallery-item.switch-in {
-            animation: galleryPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-        @keyframes galleryPop {
-            0% {
-                transform: scale(0.92);
-                opacity: 0.3;
-            }
-            50% {
-                transform: scale(1.04);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-        .gallery-item.left.switch-in,
-        .gallery-item.right.switch-in {
-            animation: galleryPopSmall 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-        @keyframes galleryPopSmall {
-            0% {
-                transform: scale(0.78);
-                opacity: 0.2;
-            }
-            50% {
-                transform: scale(0.94);
-                opacity: 0.85;
-            }
-            100% {
-                transform: scale(0.88);
-                opacity: 0.7;
-            }
-        }
-        .gallery-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.10);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-            z-index: 5;
-            color: #1a1a1a;
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-        }
-        .gallery-arrow:hover {
-            background: #ffffff;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
-        }
-        .gallery-arrow:active {
-            transform: translateY(-50%) scale(0.92);
-        }
-        .gallery-arrow .material-symbols-rounded {
-            font-size: 28px;
-        }
-        .gallery-arrow.left {
-            left: 8px;
-        }
-        .gallery-arrow.right {
-            right: 8px;
-        }
-        .gallery-dots {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-        .gallery-dots .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #d5dbd9;
-            border: none;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-            padding: 0;
-            flex-shrink: 0;
-        }
-        .gallery-dots .dot.active {
-            background: #5ca05c;
-            transform: scale(1.3);
-        }
-        .gallery-dots .dot:hover {
-            background: #8ab88a;
-            transform: scale(1.15);
-        }
-        .gallery-autoplay-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            color: #8a9a95;
-            margin-top: 12px;
-            justify-content: center;
-            width: 100%;
-        }
-        .gallery-autoplay-badge .material-symbols-rounded {
-            font-size: 16px;
-        }
+  /* 排版 */
+  --font-display:"Cormorant Garamond","Songti SC","STSong","SimSun","Noto Serif CJK SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --font-sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 30px;
-            }
-            .hero-sub {
-                font-size: 17px;
-            }
-            .hero-actions .btn {
-                padding: 12px 24px;
-                font-size: 15px;
-                width: 100%;
-                justify-content: center;
-            }
-            .hero-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-            .design-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .vip-box {
-                padding: 28px 20px;
-            }
-            .footer-inner {
-                flex-direction: column;
-                gap: 12px;
-                text-align: center;
-            }
-            .footer-links {
-                justify-content: center;
-            }
-            .header-inner {
-                flex-wrap: wrap;
-                gap: 8px;
-            }
-            .section {
-                padding: 40px 0;
-            }
-            .hero {
-                padding: 40px 0 32px;
-            }
-            .vip-box .price {
-                font-size: 26px;
-            }
-            .logo img {
-                height: 28px;
-            }
-            .update-log {
-                padding: 14px 18px;
-                flex-direction: column;
-                gap: 10px;
-                align-items: stretch;
-            }
-            .update-log .header-row {
-                flex-direction: column;
-                gap: 4px;
-            }
-            .update-log ul {
-                flex-direction: column;
-                gap: 2px;
-            }
-            .gallery-track {
-                height: 260px;
-                gap: 12px;
-            }
-            .gallery-item.left,
-            .gallery-item.right {
-                width: 18%;
-            }
-            .gallery-item.center {
-                width: 64%;
-            }
-            .gallery-arrow {
-                width: 36px;
-                height: 36px;
-            }
-            .gallery-arrow .material-symbols-rounded {
-                font-size: 22px;
-            }
-            .gallery-arrow.left {
-                left: 4px;
-            }
-            .gallery-arrow.right {
-                right: 4px;
-            }
-            .gallery-wrapper {
-                padding: 12px 8px;
-                border-radius: 20px;
-            }
-            .gallery-section {
-                padding: 28px 0 36px;
-            }
-        }
+  /* 圆角 */
+  --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-pill:9999px;
 
-        @media (max-width: 480px) {
-            .design-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero h1 {
-                font-size: 26px;
-            }
-            .hero-actions .btn {
-                font-size: 14px;
-                padding: 10px 20px;
-            }
-            .container {
-                padding: 0 16px;
-            }
-            .feature-card {
-                padding: 20px 18px;
-            }
-            .vip-box .vip-tags span {
-                font-size: 13px;
-                padding: 2px 12px;
-            }
-            .logo img {
-                height: 24px;
-            }
-            .update-log {
-                padding: 12px 14px;
-            }
-            .gallery-track {
-                height: 190px;
-                gap: 8px;
-            }
-            .gallery-item.left,
-            .gallery-item.right {
-                width: 14%;
-            }
-            .gallery-item.center {
-                width: 72%;
-            }
-            .gallery-arrow {
-                width: 30px;
-                height: 30px;
-            }
-            .gallery-arrow .material-symbols-rounded {
-                font-size: 18px;
-            }
-            .gallery-arrow.left {
-                left: 2px;
-            }
-            .gallery-arrow.right {
-                right: 2px;
-            }
-            .gallery-dots .dot {
-                width: 8px;
-                height: 8px;
-            }
-            .gallery-wrapper {
-                padding: 8px 4px;
-                border-radius: 16px;
-            }
-            .gallery-section .section-title {
-                font-size: 22px;
-            }
-        }
-    </style>
+  /* 间距 */
+  --s-xxs:4px; --s-xs:8px; --s-sm:12px; --s-md:16px; --s-lg:24px; --s-xl:32px; --s-xxl:48px; --s-section:96px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  background:var(--canvas);
+  color:var(--body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;border:none;cursor:pointer;background:none}
+img{display:block;max-width:100%}
+::selection{background:var(--primary);color:#fff}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ---------- 顶部导航 ---------- */
+.topnav{
+  position:sticky;top:0;z-index:50;
+  height:64px;background:rgba(247,250,246,.88);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--hairline-soft);
+}
+.topnav-inner{
+  height:64px;display:flex;align-items:center;gap:36px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink)}
+.brand img{width:28px;height:28px;border-radius:7px}
+.navlinks{display:flex;align-items:center;gap:4px;margin-left:8px}
+.navlinks a{
+  padding:8px 14px;border-radius:var(--r-md);
+  font-size:14px;font-weight:500;color:var(--muted);
+  transition:color .18s,background .18s;
+}
+.navlinks a:hover{color:var(--ink);background:var(--surface-card)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-studio{font-size:14px;font-weight:500;color:var(--muted)}
+.nav-studio:hover{color:var(--primary)}
+.burger{display:none;width:38px;height:38px;border-radius:var(--r-full,50%);border:1px solid var(--hairline);align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1.6px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:var(--ink)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 22px;border-radius:var(--r-md);
+  font-size:14px;font-weight:600;letter-spacing:.01em;
+  transition:background .18s,transform .12s,box-shadow .18s;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:0 2px 12px rgba(47,107,63,.22)}
+.btn-primary:hover{background:var(--primary-active);box-shadow:0 4px 18px rgba(47,107,63,.28)}
+.btn-secondary{background:var(--canvas);color:var(--ink);border:1px solid var(--hairline)}
+.btn-secondary:hover{background:var(--surface-card)}
+.btn-on-dark{background:var(--surface-dark-elevated);color:var(--on-dark)}
+.btn-on-dark:hover{background:#2a302a}
+.btn-invert{background:var(--canvas);color:var(--primary)}
+.btn-invert:hover{background:#fff}
+.btn-lg{height:50px;padding:0 30px;font-size:15px;border-radius:var(--r-lg)}
+.btn-block{width:100%}
+
+/* ---------- Hero ---------- */
+.hero{padding:var(--s-section) 0;position:relative;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;right:-180px;top:-140px;width:560px;height:560px;
+  background:radial-gradient(circle,rgba(47,107,63,.09),transparent 68%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface-card);color:var(--ink);
+  padding:5px 14px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:24px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+h1{
+  font-family:var(--font-display);
+  font-size:66px;font-weight:600;line-height:1.06;letter-spacing:-.018em;
+  color:var(--ink);margin-bottom:22px;
+}
+h1 .em{color:var(--primary)}
+.lede{font-size:17px;line-height:1.65;color:var(--body);max-width:520px;margin-bottom:32px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface-soft);color:var(--muted);
+  padding:6px 13px;border-radius:var(--r-pill);
+  font-size:13px;font-weight:500;
+}
+.pill svg{width:14px;height:14px;flex:none}
+
+/* Hero 右侧 —— 手机外观展示 */
+.phone-stage{display:flex;justify-content:center;align-items:center}
+.phone{
+  width:290px;border-radius:38px;background:var(--surface-dark);
+  padding:11px;box-shadow:0 30px 70px rgba(20,24,21,.24),0 2px 8px rgba(20,24,21,.1);
+  position:relative;
+}
+.phone-screen{
+  background:var(--canvas);border-radius:29px;overflow:hidden;
+  padding:16px 14px 20px;height:520px;position:relative;
+}
+.phone-notch{
+  position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:74px;height:19px;background:var(--surface-dark);border-radius:var(--r-pill);z-index:2;
+}
+.ph-search{
+  display:flex;align-items:center;gap:8px;background:var(--surface-card);
+  border-radius:var(--r-md);padding:9px 12px;font-size:12px;color:var(--muted);margin-bottom:12px;
+}
+.ph-search svg{width:14px;height:14px;flex:none}
+.ph-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-soft);margin:2px 0 9px}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph-item{
+  background:var(--surface-card);border-radius:10px;padding:10px 6px;
+  text-align:center;color:var(--ink);
+}
+.ph-item svg{width:17px;height:17px;color:var(--primary);margin-bottom:5px}
+.ph-item span{display:block;font-size:9.5px;line-height:1.35;font-weight:500}
+.ph-palette{
+  margin-top:12px;background:var(--surface-dark);border-radius:12px;padding:11px;
+}
+.ph-palette .pl{font-family:var(--font-mono);font-size:9.5px;color:var(--on-dark-soft);margin-bottom:7px;display:flex;gap:5px;align-items:center}
+.ph-palette .pl b{color:var(--accent-teal);font-weight:500}
+.ph-row{
+  display:flex;align-items:center;gap:8px;background:var(--surface-dark-elevated);
+  border-radius:7px;padding:7px 9px;margin-bottom:5px;
+}
+.ph-row i{width:13px;height:13px;border-radius:4px;background:var(--primary);flex:none}
+.ph-row i.t{background:var(--accent-teal)}
+.ph-row i.a{background:var(--accent-amber)}
+.ph-row span{font-size:10px;color:var(--on-dark)}
+
+/* ---------- 数据条 ---------- */
+.stats{border-top:1px solid var(--hairline-soft);border-bottom:1px solid var(--hairline-soft);background:var(--surface-soft)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hairline-soft)}
+.stat{background:var(--surface-soft);padding:32px 20px;text-align:center}
+.stat b{display:block;font-family:var(--font-display);font-size:38px;font-weight:700;color:var(--primary);line-height:1.1;letter-spacing:-.01em}
+.stat span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ---------- 区块通用 ---------- */
+.section{padding:var(--s-section) 0}
+.section-head{max-width:760px;margin-bottom:52px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{
+  font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--primary);margin-bottom:14px;
+}
+h2{
+  font-family:var(--font-display);font-size:46px;font-weight:600;line-height:1.14;
+  letter-spacing:-.018em;color:var(--ink);margin-bottom:16px;
+}
+.section-head p{font-size:17px;line-height:1.65;color:var(--muted)}
+h3{font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)}
+.card p{font-size:15px;line-height:1.62;color:var(--body)}
+
+/* ---------- 功能卡 ---------- */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{
+  background:var(--surface-card);border-radius:var(--r-lg);padding:32px;
+  transition:transform .2s,box-shadow .2s;
+}
+.feature:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(20,24,21,.07)}
+.feature .ic{
+  width:42px;height:42px;border-radius:11px;background:var(--canvas);
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.feature .ic svg{width:21px;height:21px;color:var(--primary)}
+.feature h3{margin-bottom:9px}
+.feature .tagline{
+  display:inline-block;margin-top:14px;font-size:12px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--primary);
+}
+
+/* ---------- 深色产品展示 ---------- */
+.dark-band{background:var(--surface-dark);color:var(--on-dark);padding:var(--s-section) 0}
+.dark-band h2{color:var(--on-dark)}
+.dark-band .section-head p{color:var(--on-dark-soft)}
+.dark-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.code-card{
+  background:var(--surface-dark-soft);border-radius:var(--r-lg);
+  border:1px solid rgba(255,255,255,.07);overflow:hidden;
+}
+.code-head{
+  display:flex;align-items:center;gap:7px;padding:13px 18px;
+  background:var(--surface-dark-elevated);border-bottom:1px solid rgba(255,255,255,.05);
+}
+.code-head i{width:10px;height:10px;border-radius:50%;display:block}
+.code-head i:nth-child(1){background:#e06c60}.code-head i:nth-child(2){background:#e0b45c}.code-head i:nth-child(3){background:#5fb96a}
+.code-head span{margin-left:8px;font-family:var(--font-mono);font-size:12px;color:var(--on-dark-soft)}
+.code-body{padding:22px 24px;font-family:var(--font-mono);font-size:13.5px;line-height:1.85}
+.code-body .ln{color:#5c6659;font-size:11.5px;display:inline-block;width:20px}
+.code-body .k{color:var(--accent-teal)}
+.code-body .s{color:#c9d6a8}
+.code-body .n{color:var(--accent-amber)}
+.code-body .c{color:#6b7566;font-style:italic}
+.code-foot{
+  padding:13px 24px;background:var(--surface-dark-elevated);
+  font-family:var(--font-mono);font-size:12.5px;color:var(--on-dark-soft);
+  display:flex;align-items:center;gap:9px;border-top:1px solid rgba(255,255,255,.05);
+}
+.code-foot b{color:var(--accent-teal);font-weight:500}
+.dark-list{list-style:none;display:flex;flex-direction:column;gap:20px;margin-top:8px}
+.dark-list li{display:flex;gap:14px;align-items:flex-start}
+.dark-list .chk{
+  width:22px;height:22px;border-radius:50%;background:rgba(79,158,92,.18);
+  display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px;
+}
+.dark-list .chk svg{width:12px;height:12px;color:var(--success)}
+.dark-list b{display:block;color:var(--on-dark);font-size:16px;font-weight:600;margin-bottom:3px}
+.dark-list span{font-size:14.5px;color:var(--on-dark-soft);line-height:1.6}
+
+/* ---------- 工具目录 ---------- */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:30px}
+.cat-tab{
+  padding:8px 15px;border-radius:var(--r-md);font-size:14px;font-weight:500;
+  color:var(--muted);transition:background .18s,color .18s;
+}
+.cat-tab:hover{background:var(--surface-card);color:var(--ink)}
+.cat-tab.active{background:var(--surface-card);color:var(--ink)}
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tool{
+  background:var(--surface-card);border-radius:var(--r-md);padding:15px 16px;
+  display:flex;align-items:center;gap:11px;transition:background .18s,transform .15s;
+}
+.tool:hover{background:var(--surface-cream-strong);transform:translateY(-2px)}
+.tool svg{width:17px;height:17px;color:var(--primary);flex:none}
+.tool span{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool .vip{
+  margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  background:var(--primary);color:#fff;padding:2px 6px;border-radius:var(--r-xs);flex:none;
+}
+
+/* ---------- 定价 ---------- */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:840px;margin:0 auto}
+.price{
+  background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:34px;
+  display:flex;flex-direction:column;
+}
+.price.featured{background:var(--surface-dark);border-color:var(--surface-dark);color:var(--on-dark)}
+.price .pn{font-size:22px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.price.featured .pn{color:var(--on-dark)}
+.price .pd{font-size:14px;color:var(--muted);margin-bottom:24px}
+.price.featured .pd{color:var(--on-dark-soft)}
+.price .amt{font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:4px}
+.price.featured .amt{color:var(--on-dark)}
+.price .amt small{font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--muted)}
+.price.featured .amt small{color:var(--on-dark-soft)}
+.price ul{list-style:none;margin:26px 0 30px;display:flex;flex-direction:column;gap:12px}
+.price li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.price li svg{width:16px;height:16px;color:var(--primary);flex:none;margin-top:3px}
+.price.featured li svg{color:var(--success)}
+.price .btn{margin-top:auto}
+.price-note{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+
+/* ---------- CTA ---------- */
+.cta{
+  background:var(--primary);color:var(--on-primary);
+  border-radius:var(--r-lg);padding:64px;text-align:center;
+}
+.cta h2{color:#fff;margin-bottom:14px}
+.cta p{font-size:17px;color:rgba(255,255,255,.86);max-width:560px;margin:0 auto 30px}
+.cta .btn-invert{background:#fff;color:var(--primary)}
+.cta .btn-invert:hover{background:var(--surface-soft)}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.faq-item{border-bottom:1px solid var(--hairline)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:22px 0;text-align:left;font-size:17px;font-weight:600;color:var(--ink);
+}
+.faq-q svg{width:18px;height:18px;color:var(--muted);flex:none;transition:transform .22s}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.faq-item.open .faq-a{max-height:260px}
+.faq-a p{padding:0 40px 24px 0;font-size:15px;line-height:1.68;color:var(--muted)}
+
+/* ---------- 页脚 ---------- */
+footer{background:var(--surface-dark);color:var(--on-dark-soft);padding:64px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.foot-brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--on-dark);margin-bottom:14px}
+.foot-brand img{width:30px;height:30px;border-radius:8px}
+.foot-about{font-size:14px;line-height:1.7;max-width:300px;margin-bottom:20px}
+.foot-col h4{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark);margin-bottom:16px}
+.foot-col a,.foot-col button{
+  display:block;font-size:14px;color:var(--on-dark-soft);padding:5px 0;
+  transition:color .18s;text-align:left;
+}
+.foot-col a:hover,.foot-col button:hover{color:var(--on-dark)}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:26px;
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  font-size:13px;
+}
+.foot-bottom .copy{display:flex;align-items:center;gap:8px}
+.copied-toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+  background:var(--surface-dark);color:var(--on-dark);
+  padding:12px 22px;border-radius:var(--r-pill);font-size:14px;
+  box-shadow:0 8px 28px rgba(0,0,0,.24);
+  opacity:0;pointer-events:none;transition:opacity .24s,transform .24s;z-index:100;
+}
+.copied-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1024px){
+  h1{font-size:54px}
+  h2{font-size:38px}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .tool-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{gap:36px}
+  .dark-grid{gap:36px}
+  .foot-grid{grid-template-columns:1fr 1fr 1fr;gap:32px}
+}
+@media(max-width:768px){
+  .topnav-inner{gap:16px}
+  .navlinks{
+    position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;
+    background:var(--canvas);border-bottom:1px solid var(--hairline);
+    padding:12px 20px 20px;gap:2px;display:none;
+  }
+  .navlinks.show{display:flex}
+  .navlinks a{padding:12px 14px}
+  .nav-studio{display:none}
+  .burger{display:flex}
+  .nav-right .btn{display:none}
+  h1{font-size:40px;letter-spacing:-.015em}
+  h2{font-size:31px}
+  .lede{font-size:16px}
+  .hero{padding:56px 0}
+  .section{padding:64px 0}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .phone-stage{order:-1}
+  .phone{width:236px;padding:9px;border-radius:31px}
+  .phone-screen{border-radius:23px;height:418px;padding:13px 11px 16px}
+  .phone-notch{top:7px;width:60px;height:15px}
+  .ph-grid{gap:6px}
+  .ph-item{padding:8px 4px;border-radius:8px}
+  .ph-item svg{width:15px;height:15px;margin-bottom:4px}
+  .ph-item span{font-size:8.5px}
+  .ph-search{padding:7px 10px;font-size:11px;margin-bottom:9px}
+  .ph-title{font-size:9.5px;margin-bottom:7px}
+  .ph-palette{margin-top:9px;padding:9px;border-radius:10px}
+  .ph-palette .pl{font-size:8.5px;margin-bottom:5px}
+  .ph-row{padding:5px 7px;margin-bottom:4px;border-radius:6px}
+  .ph-row span{font-size:9px}
+  .ph-row i{width:11px;height:11px}
+  .feature-grid{grid-template-columns:1fr}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .dark-grid{grid-template-columns:1fr;gap:36px}
+  .price-grid{grid-template-columns:1fr}
+  .cta{padding:44px 24px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-brand-col{grid-column:1/-1}
+  .section-head{margin-bottom:36px}
+}
+@media(max-width:480px){
+  .tool-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+}
+</style>
 </head>
 <body>
 
-<header class="header">
-    <div class="container header-inner">
-        <div class="logo">
-            <img src="https://ccwmoran.pages.dev/mbicon.png" alt="MoranBox" />
-            MoranBox<span>慕然工具箱</span>
-        </div>
-        <a href="https://www.ccwmoran.top" target="_blank" class="header-studio">
-            <span class="material-symbols-rounded">open_in_new</span>
-            工作室官网
-        </a>
+<!-- ============ 顶部导航 ============ -->
+<nav class="topnav">
+  <div class="container topnav-inner">
+    <a class="brand" href="#top">
+      <img src="https://ccwmoran.pages.dev/mbicon.png" alt="慕然工具箱 Logo">
+      <span>慕然工具箱</span>
+    </a>
+    <div class="navlinks" id="navlinks">
+      <a href="#features">功能</a>
+      <a href="#tools">工具目录</a>
+      <a href="#pricing">VIP</a>
+      <a href="#faq">常见问题</a>
     </div>
+    <div class="nav-right">
+      <a class="nav-studio" href="https://www.ccwmoran.top" target="_blank" rel="noopener">工作室官网</a>
+      <a class="btn btn-primary" href="https://yujian.ccwmoran.top/share/462d53a5622ec9fd" download>
+        下载 APK
+      </a>
+      <button class="burger" id="burger" aria-label="菜单"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ Hero ============ -->
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>v4.1.0 已发布</span>
+      <h1>把 69 个实用工具<br>装进<span class="em">一个 App</span></h1>
+      <p class="lede">
+        慕然工具箱把日常、系统、生活、媒体四大类工具装进同一个壳里。
+        全局命令面板一键直达，自己搭工作流串起一整件事，
+        还有加密跨设备快传与本地数据校验工具箱。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://yujian.ccwmoran.top/share/73fc284b47b954fb" download>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下载 v4.1.0
+        </a>
+        <a class="btn btn-secondary btn-lg" href="#tools">浏览 69 个工具</a>
+      </div>
+      <div class="hero-meta">
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20"/></svg>
+          Android 7.0 及以上
+        </span>
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Release 正式签名版
+        </span>
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/></svg>
+          无广告位
+        </span>
+      </div>
+    </div>
+
+    <!-- 手机示意 -->
+    <div class="phone-stage">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="ph-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            搜索全部工具…
+          </div>
+          <div class="ph-title">常用工具</div>
+          <div class="ph-grid">
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg><span>计算器</span></div>
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg><span>翻译</span></div>
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.7 1.5A3.5 3.5 0 0 0 6.5 19z"/></svg><span>天气</span></div>
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>指南针</span></div>
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20"/><path d="m5 5 14 14M19 5 5 19"/></svg><span>水平仪</span></div>
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l7-4 7 4M5 17l7 4 7-4"/></svg><span>单位换算</span></div>
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><span>计时器</span></div>
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span>实时汇率</span></div>
+            <div class="ph-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>专注模式</span></div>
+          </div>
+          <div class="ph-palette">
+            <div class="pl">⌘ <b>命令面板</b> · 全局唤起</div>
+            <div class="ph-row"><i></i><span>文本对比</span></div>
+            <div class="ph-row"><i class="t"></i><span>文件指纹</span></div>
+            <div class="ph-row"><i class="a"></i><span>密码体检</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
-<main>
-
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">
-                <span class="material-symbols-rounded">check_circle</span>
-                v4.0.0 大版本 · Android 7.0+
-            </div>
-            <h1>慕然工具箱 <span>—</span> 60＋合1全能工具箱</h1>
-            <p class="hero-sub">60+ 个实用工具，全部本地计算。由 CCWMORAN 工作室打造的一站式效率工具箱。</p>
-            <div class="update-log">
-                <span class="icon material-symbols-rounded">update</span>
-                <div class="content">
-                    <div class="header-row">
-                        <span class="version">v4.0.0 <span>·</span> 版本发布</span>
-                        <span class="date">
-                            <span class="material-symbols-rounded">verified</span>
-                            Release · 2026-10-25
-                        </span>
-                    </div>
-                    <ul>
-                        <li><span class="material-symbols-rounded">check_small</span> 我的工作流：自命名流程，从工具表挑步骤</li>
-                        <li><span class="material-symbols-rounded">check_small</span> 全局命令面板：Ctrl+K 模糊搜索全部工具</li>
-                        <li><span class="material-symbols-rounded">check_small</span> 数据校验工具箱：文本对比、SHA-256、密码体检</li>
-                        <li><span class="material-symbols-rounded">check_small</span> 加密跨设备快传：AES-GCM 加密，局域网直连</li>
-                        <li><span class="material-symbols-rounded">check_small</span> 主题工坊：主色、圆角、密度、字号自定义</li>
-                        <li><span class="material-symbols-rounded">check_small</span> 使用统计：只统计你自己产生的记录</li>
-                        <li><span class="material-symbols-rounded">check_small</span> 收藏与置顶：长按卡片收藏、置顶</li>
-                        <li><span class="material-symbols-rounded">check_small</span> 入口统一：首页/分类/搜索/命令面板共用工具表</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="hero-actions">
-                <a href="https://yujian.ccwmoran.top/share/d55742e17b4d7efa"
-                   class="btn btn-primary">
-                    <span class="material-symbols-rounded">download</span> 下载 APK
-                </a>
-                <a href="https://github.com/kejicx/MoranBox/releases/latest"
-                   target="_blank"
-                   class="btn btn-outline">
-                    <span class="material-symbols-rounded">open_in_new</span> 去发布页下载
-                </a>
-                <a href="https://qm.qq.com/q/1004706370" target="_blank" class="btn btn-qq">
-                    <span class="material-symbols-rounded">chat</span> QQ群1004706370
-                </a>
-            </div>
-            <p class="hero-meta">
-                <span class="material-symbols-rounded" style="font-size:16px;vertical-align:middle;">verified</span>
-                包名 toolbox.ccwmoran.app · 15.5 MB · 最低 Android 7.0+ · 60+ 工具 · Release（已签名）
-            </p>
-        </div>
-    </section>
-
-    <section class="gallery-section">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="material-symbols-rounded">image</span> 应用局部截图预览
-            </h2>
-            <p class="section-desc">篇幅有限，仅展示部分截图，期待您的下载与反馈</p>
-            <div class="gallery-wrapper" id="galleryWrapper">
-                <div class="gallery-track" id="galleryTrack">
-                    <div class="gallery-item left" id="itemLeft">
-                        <img id="imgLeft" src="" alt="上一张" loading="lazy" />
-                    </div>
-                    <div class="gallery-item center" id="itemCenter">
-                        <img id="imgCenter" src="" alt="当前" loading="lazy" />
-                    </div>
-                    <div class="gallery-item right" id="itemRight">
-                        <img id="imgRight" src="" alt="下一张" loading="lazy" />
-                    </div>
-                </div>
-                <button class="gallery-arrow left" id="galleryPrev" aria-label="上一张">
-                    <span class="material-symbols-rounded">chevron_left</span>
-                </button>
-                <button class="gallery-arrow right" id="galleryNext" aria-label="下一张">
-                    <span class="material-symbols-rounded">chevron_right</span>
-                </button>
-            </div>
-            <div class="gallery-dots" id="galleryDots"></div>
-            <div class="gallery-autoplay-badge">
-                <span class="material-symbols-rounded">play_circle</span>
-                自动轮播 · 点击中间图片切换 · 悬停暂停
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="material-symbols-rounded">auto_awesome</span> v4.0.0 新增
-            </h2>
-            <p class="section-desc">这一次不只是加了几个工具，而是把整个工具集的用法重新做了一遍。</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">route</span>
-                    <h3>我的工作流</h3>
-                    <p>不预置任何模板——你自己命名流程、从工具表里挑步骤组成流程，勾选进度可保存。</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">keyboard_command_key</span>
-                    <h3>全局命令面板</h3>
-                    <p>任意页面 Ctrl+K 唤起，模糊搜索全部工具、别名与搜索历史。</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">fact_check</span>
-                    <h3>数据校验工具箱</h3>
-                    <p>文本逐行对比、文件 SHA-256 指纹核对、密码强度体检，全部本地计算。</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">wifi_tethering</span>
-                    <h3>加密跨设备快传</h3>
-                    <p>AES-GCM 加密 + 配对码，支持多文件，局域网直连不走云端。</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">palette</span>
-                    <h3>主题工坊</h3>
-                    <p>自定义主色、卡片圆角、界面密度、全局字号，支持系统动态取色。</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">insights</span>
-                    <h3>使用统计</h3>
-                    <p>只统计你自己产生的记录：使用次数、分类分布、常用排行、连续天数，零预置数据。</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">star</span>
-                    <h3>收藏与置顶</h3>
-                    <p>长按工具卡片即可收藏、置顶，首页按真实使用频次排序。</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">explore</span>
-                    <h3>入口统一</h3>
-                    <p>首页 / 分类 / 搜索 / 命令面板共用同一份工具表，名称与路由永远一致。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="material-symbols-rounded">apps</span> 60+ 个工具一览
-            </h2>
-            <p class="section-desc">计算、查询、健康、文本、系统、效率、娱乐——一个应用全装下。</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">calculate</span>
-                    <h3>计算与查询</h3>
-                    <p>计算器、翻译、天气、指南针、水平仪、单位换算、计时/秒表、每日一言、亲戚称呼、黄历、BMI、取色器、密码生成、骰子、日期倒计时、IP 查询、进制转换、房贷计算</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">settings_phone</span>
-                    <h3>系统与设备</h3>
-                    <p>手机信息、电池健康、网速测试、性能跑分</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">favorite</span>
-                    <h3>生活与效率</h3>
-                    <p>记事本、待办事项、习惯打卡、纪念日、购物清单、体重记录、解梦、MBTI</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">security</span>
-                    <h3>文本与安全</h3>
-                    <p>文本对比、文件指纹、密码体检、加密快传</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">account_tree</span>
-                    <h3>工作流与统计</h3>
-                    <p>我的工作流、使用统计</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">sports_esports</span>
-                    <h3>娱乐与媒体</h3>
-                    <p>钢琴、扫雷、数字记忆、脑筋急转弯、MD 编辑器、歌词提词器</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">menu_book</span>
-                    <h3>答案之书</h3>
-                    <p>向它提问，它会给你60条智慧答案。</p>
-                </div>
-                <div class="feature-card">
-                    <span class="icon material-symbols-rounded">stars</span>
-                    <h3>作者精选</h3>
-                    <p>每一款工具都经过了作者的精心挑选与测试。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="material-symbols-rounded">palette</span> Material Design 3
-            </h2>
-            <p class="section-desc">精心打造的 Material Design 3 界面，主题工坊支持自定义主色、卡片圆角、界面密度、全局字号，并支持系统动态取色。</p>
-            <div class="design-grid">
-                <div class="design-item">
-                    <span class="icon material-symbols-rounded">palette</span>
-                    <h4>动态主题色</h4>
-                    <p>自定义主色、圆角、密度、字号，支持系统动态取色。</p>
-                </div>
-                <div class="design-item">
-                    <span class="icon material-symbols-rounded">do_not_disturb</span>
-                    <h4>纯粹 · 不臃肿</h4>
-                    <p>无广告、无社交、无陷阱，无八辈子用不上一次的工具。</p>
-                </div>
-                <div class="design-item">
-                    <span class="icon material-symbols-rounded">lock</span>
-                    <h4>隐私优先</h4>
-                    <p>所有数据本地存储，拒绝"占位符"，每一款工具都真实可用。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="vip-box">
-                <span class="icon-big material-symbols-rounded">workspace_premium</span>
-                <div class="price">¥9.9 <small>永久制</small></div>
-                <p class="vip-desc">
-                    解锁全部高级功能：我的工作流、加密跨设备快传、主题工坊、使用统计等全部高级工具。<br />
-                    <strong>一次购买，永久有效。</strong>
-                </p>
-                <div class="vip-tags">
-                    <span>我的工作流</span>
-                    <span>加密快传</span>
-                    <span>主题工坊</span>
-                    <span>使用统计</span>
-                    <span>全部工具</span>
-                </div>
-                <p class="vip-note">具体详见应用内条款</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" style="padding-top:16px;padding-bottom:40px;">
-        <div class="container" style="text-align:center;">
-            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
-                <a href="https://yujian.ccwmoran.top/share/d55742e17b4d7efa"
-                   class="btn btn-primary">
-                    <span class="material-symbols-rounded">download</span> 直接下载 APK
-                </a>
-                <a href="https://github.com/kejicx/MoranBox/releases/latest"
-                   target="_blank"
-                   class="btn btn-outline">
-                    <span class="material-symbols-rounded">open_in_new</span> 去发布页下载
-                </a>
-                <a href="https://qm.qq.com/q/1004706370" target="_blank" class="btn btn-qq">
-                    <span class="material-symbols-rounded">chat</span> QQ群1004706370
-                </a>
-            </div>
-            <p style="margin-top:20px;font-size:14px;color:#6b7a76;">
-                <span class="material-symbols-rounded" style="font-size:16px;vertical-align:middle;">package</span>
-                支持 Android 7.0+ · 60+ 工具 · 持续更新中
-            </p>
-        </div>
-    </section>
-
-</main>
-
-<footer class="footer">
-    <div class="container">
-        <div class="footer-inner">
-            <div class="footer-links">
-                <a href="https://www.ccwmoran.top" target="_blank">
-                    <span class="material-symbols-rounded">open_in_new</span> 工作室官网
-                </a>
-                <span style="display:inline-flex;align-items:center;gap:4px;">
-                    <span class="material-symbols-rounded" style="font-size:18px;">contact_support</span> 客服QQ: morganlv
-                </span>
-                <span style="display:inline-flex;align-items:center;gap:4px;color:#8a9a95;">
-                    <span class="material-symbols-rounded" style="font-size:18px;">groups</span> QQ群1004706370
-                </span>
-            </div>
-            <span style="color:#8a9a95;font-size:13px;">&copy; 2026 CCWMORAN</span>
-        </div>
-        <div class="footer-sign">
-            我们只做有用的功能，只做优雅的界面，只做精巧的产品。<br />
-            <strong>— Morgan@CCWMORAN</strong>
-        </div>
+<!-- ============ 数据条 ============ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><b>69</b><span>实用工具</span></div>
+      <div class="stat"><b>6</b><span>功能分类</span></div>
+      <div class="stat"><b>Ctrl K</b><span>全局命令面板</span></div>
+      <div class="stat"><b>¥9.9</b><span>VIP 永久解锁</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ 功能特性 ============ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Features</div>
+      <h2>不是又一个图标罗列</h2>
+      <p>工具箱的价值在于「找到并用上」。所以我们把入口、串联与组织这三件事做扎实——
+        让你从「想起要做什么」到「工具已经打开」，中间不超过两次点击。</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>全局命令面板</h3>
+        <p>任意页面按 Ctrl+K 唤起，模糊匹配工具名称、功能说明与别名。搜「汇率」「md5」「倒计时」都能直达，不用在分类里翻。</p>
+        <span class="tagline">⌘ 呼出</span>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></div>
+        <h3>自己搭工作流</h3>
+        <p>把常用工具按顺序串成一条流程，自己命名、自己挑步骤、自己勾选完成进度。不预置任何模板，完全按你的习惯长出来。</p>
+        <span class="tagline">可自定义</span>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg></div>
+        <h3>加密跨设备快传</h3>
+        <p>手机开服务、另一台设备浏览器直接打开就能收。AES-GCM 加密加六位配对码，支持多文件，局域网直连不过服务器。</p>
+        <span class="tagline">AES-GCM</span>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l7-4 7 4M5 17l7 4 7-4"/></svg></div>
+        <h3>数据校验工具箱</h3>
+        <p>文本逐行对比找出差异，文件指纹核对安装包完整性，密码体检给出强度评分与改进建议——全部在本地算完。</p>
+        <span class="tagline">本地计算</span>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="12.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="14.5" r="2.5"/><path d="M12 22v-5l-3-5 3-3 3 5 3 2"/></svg></div>
+        <h3>主题工坊</h3>
+        <p>主色自选、卡片圆角、界面密度、全局字号都能调，支持系统动态取色。换一套配色，整个 App 跟着变。</p>
+        <span class="tagline">Material You</span>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>专注模式</h3>
+        <p>番茄钟配三档白噪音，噪声由本地实时算法生成而非音频文件，切到后台通过前台服务继续播放。</p>
+        <span class="tagline">实时生成</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 深色产品展示 ============ -->
+<section class="dark-band">
+  <div class="container dark-grid">
+    <div>
+      <div class="kicker" style="color:var(--accent-teal)">Under the hood</div>
+      <h2>入口、串联、组织<br>三件事都做扎实</h2>
+      <p style="font-size:17px;line-height:1.65;color:var(--on-dark-soft);margin-bottom:14px">
+        大多数工具箱是「一堆图标」。我们更关心的是你能不能在三秒内找到并用上那个工具，
+        能不能把几个工具串成一件完整的事。
+      </p>
+      <ul class="dark-list">
+        <li>
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><b>统一工具注册表</b><span>首页、发现、命令面板、工作流共用同一份数据，工具名称、路由与 VIP 门控永远一致。</span></div>
+        </li>
+        <li>
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><b>真实使用数据排序</b><span>首页按你的实际使用频次排序，长按即可收藏或置顶，收藏独立成页。</span></div>
+        </li>
+        <li>
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><b>不预置假数据</b><span>没有收藏就是空的，没有使用记录就没有统计，页面里每个数字都来自你的操作。</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="code-card">
+      <div class="code-head">
+        <i></i><i></i><i></i><span>command-palette.kt</span>
+      </div>
+      <div class="code-body">
+<div><span class="ln">1</span><span class="c">// 任意页面唤起，模糊匹配全部工具与别名</span></div>
+<div><span class="ln">2</span><span class="k">onKeyEvent</span> { event -&gt;</div>
+<div><span class="ln">3</span>  <span class="k">if</span> (event.key == Key.K &amp;&amp; event.isCtrlPressed) {</div>
+<div><span class="ln">4</span>    showCommandPalette = <span class="n">true</span></div>
+<div><span class="ln">5</span>    <span class="n">true</span> <span class="c">// 消费事件</span></div>
+<div><span class="ln">6</span>  } <span class="k">else</span> <span class="n">false</span></div>
+<div><span class="ln">7</span>}</div>
+<div><span class="ln">8</span></div>
+<div><span class="ln">9</span><span class="c">// 命中即打开，VIP 工具走门控</span></div>
+<div><span class="ln">10</span><span class="k">fun</span> <span class="s">openTool</span>(route: String) {</div>
+<div><span class="ln">11</span>  <span class="k">if</span> (ToolRegistry.isVip(route) &amp;&amp; !isVip) {</div>
+<div><span class="ln">12</span>    showVipPrompt = <span class="n">true</span></div>
+<div><span class="ln">13</span>  } <span class="k">else</span> {</div>
+<div><span class="ln">14</span>    userStore.recordUsage(route)</div>
+<div><span class="ln">15</span>    overlayTool = route</div>
+<div><span class="ln">16</span>  }</div>
+<div><span class="ln">17</span>}</div>
+      </div>
+      <div class="code-foot"><b>✓</b> 编译通过 · 69 个工具共用同一份注册表</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工具目录 ============ -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Toolbox</div>
+      <h2>69 个工具，六个分类</h2>
+      <p>点击分类标签切换。下面列出的是应用内真实存在的全部工具，没有凑数的占位项。</p>
+    </div>
+
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-cat="all">全部 69</button>
+      <button class="cat-tab" data-cat="daily">日常工具 27</button>
+      <button class="cat-tab" data-cat="system">系统工具 12</button>
+      <button class="cat-tab" data-cat="life">生活助手 11</button>
+      <button class="cat-tab" data-cat="media">媒体处理 9</button>
+      <button class="cat-tab" data-cat="game">趣味游戏 4</button>
+      <button class="cat-tab" data-cat="data">数据校验 6</button>
+    </div>
+
+    <div class="tool-grid" id="toolGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 定价 ============ -->
+<section class="section" id="pricing" style="background:var(--surface-soft)">
+  <div class="container">
+    <div class="section-head center">
+      <div class="kicker">Pricing</div>
+      <h2>基础功能全部免费</h2>
+      <p>69 个工具都能直接用。VIP 解锁的是主题定制与几项重度功能，一次买断，不做订阅。</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price">
+        <div class="pn">免费版</div>
+        <div class="pd">日常使用的全部工具</div>
+        <div class="amt">¥0</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>59 个基础工具全部可用</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全局命令面板与发现页</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>收藏、置顶与自建工作流</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>主题色切换与深色模式</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>无广告位</li>
+        </ul>
+        <a class="btn btn-secondary btn-block" href="https://yujian.ccwmoran.top/share/462d53a5622ec9fd" download>免费下载</a>
+      </div>
+
+      <div class="price featured">
+        <div class="pn">VIP 永久会员</div>
+        <div class="pd">一次买断，永久有效</div>
+        <div class="amt">¥9.9 <small>/ 永久</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>解锁全部 10 项 VIP 工具</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>主题工坊：主色、圆角、密度、字号</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>加密跨设备快传</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>用户名自定义与 VIP 勋章</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>后续版本的功能优先体验</li>
+        </ul>
+        <a class="btn btn-invert btn-block" href="https://yujian.ccwmoran.top/share/462d53a5622ec9fd" download>下载并开通</a>
+      </div>
+    </div>
+    <p class="price-note">VIP 采用扫码诚信支付，类似于捐赠机制。细则见应用内《VIP 服务条款》。</p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <h2>69 个工具，一次下载</h2>
+      <p>安装包约 15 MB，Android 7.0 及以上设备直接安装。Release 正式签名版，可放心升级覆盖。</p>
+      <a class="btn btn-invert btn-lg" href="https://yujian.ccwmoran.top/share/73fc284b47b954fb" download>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        立即下载 APK
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" style="padding-top:0" id="faq">
+  <div class="container">
+    <div class="section-head center">
+      <div class="kicker">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item open">
+        <button class="faq-q">支持哪些设备？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>最低 Android 7.0（API 24），推荐 Android 10 及以上。手机与平板都做了横竖屏自适应，横屏与平板会自动切换为侧边导航栏布局。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">下载的 APK 是正式版吗？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>是 Release 正式签名版本，可用正式签名直接覆盖升级。包名 toolbox.ccwmoran.app，当前版本 v4.1.0。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">这些工具需要联网吗？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>看工具而定。计算器、单位换算、文本对比、文件指纹、密码体检、专注模式等在本地完成；翻译、天气、实时汇率、每日壁纸等在线功能会向对应服务发起请求，页面内会注明。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">VIP 怎么开通？可以退款吗？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>应用内「我的」页开通，采用微信或支付宝扫码支付后手动激活，一次性 ¥9.9 永久有效。虚拟数字商品激活后不支持退款，详见应用内《VIP 服务条款》。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">遇到问题怎么反馈？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>点击页脚的「反馈邮箱」即可复制 ccwmoran@gmail.com，发送邮件说明问题与设备信息即可。工作室官网 www.ccwmoran.top 也有最新动态。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <div class="foot-brand">
+          <img src="https://ccwmoran.pages.dev/mbicon.png" alt="慕然工具箱 Logo">
+          <span>慕然工具箱 MoranBox</span>
+        </div>
+        <p class="foot-about">把 69 个实用工具装进一个 App。Android 原生应用，Kotlin + Jetpack Compose 构建。</p>
+        <a class="btn btn-on-dark" href="https://yujian.ccwmoran.top/share/462d53a5622ec9fd" download>下载 v4.1.0</a>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="#features">功能特性</a>
+        <a href="#tools">工具目录</a>
+        <a href="#pricing">VIP 价格</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>链接</h4>
+        <a href="https://www.ccwmoran.top" target="_blank" rel="noopener">工作室官网</a>
+        <a href="https://moranbox.ccwmoran.top" target="_blank" rel="noopener">应用主页</a>
+        <button id="copyMail">反馈邮箱</button>
+      </div>
+      <div class="foot-col">
+        <h4>关于</h4>
+        <a href="#top">版本 v4.1.0</a>
+        <a href="https://www.ccwmoran.top" target="_blank" rel="noopener">CCWMORAN 工作室</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="copy">© 2026 CCWMORAN 工作室 · 保留最终解释权</span>
+      <span>反馈邮箱：ccwmoran@gmail.com（点击上方按钮复制）</span>
+    </div>
+  </div>
 </footer>
 
+<div class="copied-toast" id="toast">已复制到剪贴板</div>
+
 <script>
-    (function() {
-        const images = [
-            'https://gp3e.saobby.com/i/Q0MJ0je6uD0cL8M1.jpg',
-            'https://gp3e.saobby.com/i/CLM9JaNwoNDpGI4F.jpg',
-            'https://gp3e.saobby.com/i/qF61Hs0D0K5RzTF1.jpg',
-            'https://gp3e.saobby.com/i/zlOcRC9SAUgUBRom.jpg',
-            'https://gp3e.saobby.com/i/u4zvEWbWBMbrLtUj.jpg',
-            'https://gp3e.saobby.com/i/d6dYiuL42EVt0Iu6.jpg',
-            'https://gp3e.saobby.com/i/hDGyIOSZrxYJTySN.jpg',
-            'https://gp3e.saobby.com/i/cVyIDuEWXm6ybSgt.jpg'
-        ];
-        const total = images.length;
-        const imgLeft = document.getElementById('imgLeft');
-        const imgCenter = document.getElementById('imgCenter');
-        const imgRight = document.getElementById('imgRight');
-        const itemLeft = document.getElementById('itemLeft');
-        const itemCenter = document.getElementById('itemCenter');
-        const itemRight = document.getElementById('itemRight');
-        const prevBtn = document.getElementById('galleryPrev');
-        const nextBtn = document.getElementById('galleryNext');
-        const dotsContainer = document.getElementById('galleryDots');
-        let currentIndex = 0;
-        let isTransitioning = false;
-        let autoPlayTimer = null;
+// ---------- 工具数据（与 App 内注册表一致） ----------
+const ICONS = {
+  calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',
+  cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.7 1.5A3.5 3.5 0 0 0 6.5 19z"/>',
+  compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  ruler:'<path d="M12 2v20M2 12h20"/><path d="m5 5 14 14M19 5 5 19"/>',
+  scale:'<path d="M12 3v18M5 7l7-4 7 4M5 17l7 4 7-4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+  quote:'<path d="M3 21c3 0 7-1 7-8V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h3"/><path d="M14 21c3 0 7-1 7-8V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h3"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  palette:'<circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="12.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="14.5" r="2.5"/><path d="M12 22v-5l-3-5 3-3 3 5 3 2"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 8.8-8.8 2 2-2 2 2 2-3 3-2-2-2 2"/>',
+  trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/>',
+  phone:'<rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12" y2="18"/>',
+  battery:'<rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="5" y1="10" x2="5" y2="14"/>',
+  speed:'<path d="M12 20a8 8 0 1 1 8-8"/><path d="m12 12 5-3"/><circle cx="12" cy="12" r="1.5"/>',
+  gauge:'<path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/>',
+  sun:'<circle cx="12" cy="12" r="4.5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/>',
+  mountain:'<path d="m3 20 6-11 4 7 2-3 6 7z"/>',
+  vibrate:'<path d="M2 9h3v6H2zM19 9h3v6h-3z"/><rect x="6" y="4" width="12" height="16" rx="2"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  wall:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 15 5-4 4 3 3-2 6 4"/>',
+  drop:'<path d="M12 3s6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 6-10 6-10z"/>',
+  chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/>',
+  star:'<polygon points="12 2 15.1 8.6 22 9.6 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.6 8.9 8.6"/>',
+  heart:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1l8.8 8.8 8.8-8.8a5 5 0 0 0 0-7.1z"/>',
+  cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/>',
+  scale2:'<path d="M12 3v18M5 7l7-4 7 4M5 17l7 4 7-4"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+  note:'<path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8z"/><polyline points="21 3 15 3 15 9"/><line x1="7" y1="13" x2="17" y2="13"/>',
+  brain:'<path d="M9.5 3A3.5 3.5 0 0 0 6 6.5 3.5 3.5 0 0 0 4.5 13 3.5 3.5 0 0 0 8 16.5V21h8v-4.5a3.5 3.5 0 0 0 3.5-3.5A3.5 3.5 0 0 0 16 6.5 3.5 3.5 0 0 0 12.5 3z"/><path d="M12 3v18"/>',
+  sparkle:'<path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 16-5-5L5 20"/>',
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  draw:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+  bug:'<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M19 7l-3 2M5 7l3 2M19 13h-3M5 13h3M19 18l-3-1M5 18l3-1"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v10M15 13h-6"/>',
+  md:'<rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/><line x1="14" y1="10" x2="14" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  piano:'<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="4" x2="8" y2="14"/><line x1="12" y1="4" x2="12" y2="14"/><line x1="16" y1="4" x2="16" y2="14"/>',
+  memory:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/>',
+  puzzle:'<path d="M9 3h6v3a2 2 0 1 0 4 0h3v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H6v-6h3a2 2 0 1 0 0-4H6V6h3z"/>',
+  diff:'<path d="M12 3v18M5 7h4M5 12h4M5 17h4M15 7h4M15 12h4M15 17h4"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>',
+  shield:'<path d="M12 2 4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  wifi:'<path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2"/>',
+  tree:'<path d="M12 3 6 11h3l-4 6h5v4h4v-4h5l-4-6h3z"/>',
+  chart:'<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="11" width="4" height="7"/><rect x="11" y="6" width="4" height="12"/><rect x="17" y="14" width="4" height="4"/>',
+  timer2:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+  compress:'<path d="M4 10h6V4M20 14h-6v6"/><path d="M20 4v6h-6M4 20v-6h6"/>',
+  flame:'<path d="M12 22c4 0 6-2.7 6-6 0-4-3-5-3-9 0 0-3 1.5-3 5 0 1.5-1 2-1.5 1.5S9 12 8.5 10.5C7 12 6 14 6 16c0 3.3 2 6 6 6z"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'
+};
 
-        for (let i = 0; i < total; i++) {
-            const dot = document.createElement('button');
-            dot.className = 'dot' + (i === 0 ? ' active' : '');
-            dot.dataset.index = i;
-            dot.setAttribute('aria-label', '跳转到第' + (i + 1) + '张');
-            dot.addEventListener('click', function() {
-                const idx = parseInt(this.dataset.index);
-                if (idx !== currentIndex && !isTransitioning) {
-                    goTo(idx);
-                }
-            });
-            dotsContainer.appendChild(dot);
-        }
+const TOOLS = [
+  // daily 27
+  ['计算器','daily','calc'],['翻译','daily','globe'],['指南针','daily','compass'],['水平仪','daily','ruler'],
+  ['单位换算','daily','scale'],['计时器','daily','clock'],['秒表','daily','timer2'],['每日一言','daily','quote'],
+  ['亲戚称呼','daily','list'],['黄历','daily','calendar'],['BMI计算器','daily','scale2'],['取色器','daily','palette'],
+  ['密码生成器','daily','key'],['日期倒计时','daily','trend'],['骰子模拟','daily','dice'],['IP查询','daily','globe'],
+  ['进制转换','daily','hash'],['日期计算器','daily','calendar'],['房贷计算器','daily','coin'],['大小写转换','daily','md'],
+  ['URL编解码','daily','globe'],['哈希生成','daily','shield',1],['正则测试','daily','md',1],['颜色转换','daily','palette'],
+  ['摩斯密码','daily','mic'],['理科公式集','daily','md'],['实时汇率','daily','trend'],
+  // system 12
+  ['手机信息','system','phone'],['电池健康','system','battery'],['网速测试','system','speed'],['分贝仪','system','gauge'],
+  ['光照强度','system','sun'],['海拔高度','system','mountain'],['振动测试','system','vibrate'],['文件管理器','system','folder',1],
+  ['提取壁纸','system','wall'],['手机排水','system','drop'],['设备性能测试','system','chip'],['主题工坊','system','palette',1],
+  // life 11
+  ['待办事项','life','list'],['习惯打卡','life','star'],['纪念日','life','heart'],['购物清单','life','cart'],
+  ['体重记录','life','trend'],['解梦','life','moon'],['记事本','life','note'],['每日壁纸','life','wall'],
+  ['MBTI测试','life','brain'],['专注模式','life','flame'],['智能天气','life','cloud'],
+  // media 9
+  ['答案之书','media','sparkle'],['图片元信息','media','image'],['私密聊天室','media','lock'],['画板涂鸦','media','draw',1],
+  ['竹知了模拟','media','bug'],['抛硬币','media','coin'],['MD编辑器','media','md',1],['歌词提词器','media','mic',1],['图片压缩','media','compress'],
+  // game 4
+  ['扫雷','game','grid',1],['钢琴模拟','game','piano',1],['数字记忆','game','memory'],['脑筋急转弯','game','puzzle'],
+  // data 6
+  ['文本对比','data','diff'],['文件指纹','data','qr'],['密码体检','data','shield'],['跨设备快传','data','wifi',1],
+  ['我的工作流','data','tree'],['使用统计','data','chart']
+];
 
-        function getPrevIndex(i) { return (i - 1 + total) % total; }
-        function getNextIndex(i) { return (i + 1) % total; }
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||ICONS.check}</svg>`;
 
-        function updateDots(activeIdx) {
-            const dots = dotsContainer.querySelectorAll('.dot');
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === activeIdx);
-            });
-        }
+function renderTools(cat){
+  const list = cat==='all' ? TOOLS : TOOLS.filter(t=>t[1]===cat);
+  document.getElementById('toolGrid').innerHTML = list.map(([name,c,ic,vip])=>
+    `<div class="tool">${svg(ic)}<span>${name}</span>${vip?'<span class="vip">VIP</span>':''}</div>`
+  ).join('');
+}
+renderTools('all');
 
-        function goTo(index) {
-            if (isTransitioning || index === currentIndex) return;
-            isTransitioning = true;
-            stopAutoPlay();
-            const prevUrl = images[getPrevIndex(index)];
-            const currUrl = images[index];
-            const nextUrl = images[getNextIndex(index)];
-            itemLeft.classList.add('switching');
-            itemCenter.classList.add('switching');
-            itemRight.classList.add('switching');
-            setTimeout(() => {
-                imgLeft.src = prevUrl;
-                imgCenter.src = currUrl;
-                imgRight.src = nextUrl;
-                let loaded = 0;
-                const checkLoad = () => {
-                    loaded++;
-                    if (loaded === 3) {
-                        itemLeft.classList.remove('switching');
-                        itemCenter.classList.remove('switching');
-                        itemRight.classList.remove('switching');
-                        itemLeft.classList.add('switch-in');
-                        itemCenter.classList.add('switch-in');
-                        itemRight.classList.add('switch-in');
-                        setTimeout(() => {
-                            itemLeft.classList.remove('switch-in');
-                            itemCenter.classList.remove('switch-in');
-                            itemRight.classList.remove('switch-in');
-                        }, 600);
-                        currentIndex = index;
-                        updateDots(currentIndex);
-                        isTransitioning = false;
-                        startAutoPlay();
-                    }
-                };
-                imgLeft.onload = checkLoad;
-                imgCenter.onload = checkLoad;
-                imgRight.onload = checkLoad;
-                if (imgLeft.complete) checkLoad();
-                if (imgCenter.complete) checkLoad();
-                if (imgRight.complete) checkLoad();
-                setTimeout(() => {
-                    if (isTransitioning) {
-                        itemLeft.classList.remove('switching');
-                        itemCenter.classList.remove('switching');
-                        itemRight.classList.remove('switching');
-                        itemLeft.classList.add('switch-in');
-                        itemCenter.classList.add('switch-in');
-                        itemRight.classList.add('switch-in');
-                        setTimeout(() => {
-                            itemLeft.classList.remove('switch-in');
-                            itemCenter.classList.remove('switch-in');
-                            itemRight.classList.remove('switch-in');
-                        }, 600);
-                        currentIndex = index;
-                        updateDots(currentIndex);
-                        isTransitioning = false;
-                        startAutoPlay();
-                    }
-                }, 3000);
-            }, 280);
-        }
+document.getElementById('catTabs').addEventListener('click', e=>{
+  const btn = e.target.closest('.cat-tab');
+  if(!btn) return;
+  document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTools(btn.dataset.cat);
+});
 
-        function next() {
-            if (isTransitioning) return;
-            goTo(getNextIndex(currentIndex));
-        }
+// ---------- FAQ 折叠 ----------
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
 
-        function prev() {
-            if (isTransitioning) return;
-            goTo(getPrevIndex(currentIndex));
-        }
+// ---------- 复制邮箱 ----------
+const MAIL='ccwmoran@gmail.com';
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm=setTimeout(()=>t.classList.remove('show'),2000);
+}
+function copyMail(){
+  const done=()=>toast('邮箱已复制：'+MAIL);
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(MAIL).then(done).catch(fallback);
+  }else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea');
+    ta.value=MAIL;
+    ta.style.cssText='position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); done(); }
+    catch(e){ toast('请手动复制：'+MAIL); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('copyMail').addEventListener('click',copyMail);
+document.querySelector('.foot-bottom .copy').addEventListener('click',copyMail);
 
-        function startAutoPlay() {
-            if (autoPlayTimer) return;
-            autoPlayTimer = setInterval(() => {
-                if (!isTransitioning) {
-                    next();
-                }
-            }, 3500);
-        }
-
-        function stopAutoPlay() {
-            if (autoPlayTimer) {
-                clearInterval(autoPlayTimer);
-                autoPlayTimer = null;
-            }
-        }
-
-        function resetAutoPlay() {
-            stopAutoPlay();
-            startAutoPlay();
-        }
-
-        prevBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            prev();
-            resetAutoPlay();
-        });
-
-        nextBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            next();
-            resetAutoPlay();
-        });
-
-        itemCenter.addEventListener('click', function() {
-            if (!isTransitioning) {
-                next();
-                resetAutoPlay();
-            }
-        });
-
-        const wrapper = document.getElementById('galleryWrapper');
-        let touchStartX = 0;
-        let touchStartY = 0;
-
-        wrapper.addEventListener('touchstart', function(e) {
-            const touch = e.touches[0];
-            touchStartX = touch.clientX;
-            touchStartY = touch.clientY;
-            stopAutoPlay();
-        }, { passive: true });
-
-        wrapper.addEventListener('touchmove', function(e) {
-            const touch = e.touches[0];
-            const dx = Math.abs(touch.clientX - touchStartX);
-            const dy = Math.abs(touch.clientY - touchStartY);
-            if (dx > dy && dx > 10) {
-                e.preventDefault();
-            }
-        }, { passive: false });
-
-        wrapper.addEventListener('touchend', function(e) {
-            if (touchStartX === 0) return;
-            const touchEnd = e.changedTouches[0];
-            const dx = touchEnd.clientX - touchStartX;
-            const dy = touchEnd.clientY - touchStartY;
-            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
-                if (dx > 0) {
-                    prev();
-                } else {
-                    next();
-                }
-                resetAutoPlay();
-            } else {
-                startAutoPlay();
-            }
-            touchStartX = 0;
-            touchStartY = 0;
-        }, { passive: true });
-
-        wrapper.addEventListener('mouseenter', function() {
-            stopAutoPlay();
-        });
-        wrapper.addEventListener('mouseleave', function() {
-            startAutoPlay();
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'ArrowLeft') {
-                prev();
-                resetAutoPlay();
-            } else if (e.key === 'ArrowRight') {
-                next();
-                resetAutoPlay();
-            }
-        });
-
-        currentIndex = 0;
-        const initPrev = images[getPrevIndex(0)];
-        const initCurr = images[0];
-        const initNext = images[getNextIndex(0)];
-        imgLeft.src = initPrev;
-        imgCenter.src = initCurr;
-        imgRight.src = initNext;
-        let initLoaded = 0;
-        const initCheck = () => {
-            initLoaded++;
-            if (initLoaded === 3) {
-                updateDots(0);
-                setTimeout(startAutoPlay, 600);
-            }
-        };
-        imgLeft.onload = initCheck;
-        imgCenter.onload = initCheck;
-        imgRight.onload = initCheck;
-        if (imgLeft.complete) initCheck();
-        if (imgCenter.complete) initCheck();
-        if (imgRight.complete) initCheck();
-        setTimeout(() => {
-            if (initLoaded < 3) {
-                updateDots(0);
-                setTimeout(startAutoPlay, 600);
-            }
-        }, 2000);
-    })();
+// ---------- 移动端导航 ----------
+const burger=document.getElementById('burger');
+const navlinks=document.getElementById('navlinks');
+burger.addEventListener('click',()=>navlinks.classList.toggle('show'));
+navlinks.addEventListener('click',e=>{
+  if(e.target.tagName==='A') navlinks.classList.remove('show');
+});
 </script>
-
 </body>
 </html>
